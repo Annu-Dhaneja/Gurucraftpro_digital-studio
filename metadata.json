@@ -1,0 +1,6 @@
+{
+  "name": "BookCraft Studio — GurucraftPro",
+  "description": "Operational custom publishing, book cover design, author branding, and custom-made stationery studio platform under GurucraftPro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

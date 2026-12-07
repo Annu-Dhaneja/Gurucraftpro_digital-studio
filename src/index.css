@@ -1,0 +1,307 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --royal-bg-primary: #FAF7F0;
+  --royal-bg-secondary: #F1ECE1;
+  --royal-bg-card: #FFFFFF;
+  --royal-bg-elevated: #F8F4EA;
+  --royal-obsidian-teal: #013839;
+  --royal-peach: #f6a192;
+  --royal-purple: #7851A9;
+  --royal-gold: #8E6822;
+  --royal-brass: #C89D54;
+  --royal-gold-hover: #735318;
+  --royal-text-primary: #14181A;
+  --royal-text-secondary: #4B463D;
+  --royal-text-muted: #6E685D;
+  --royal-border: rgba(20, 24, 26, 0.075);
+  --royal-border-strong: #D8CEB8;
+  --royal-border-gold: rgba(142, 104, 34, 0.32);
+  --royal-glow-gold: 0 4px 16px rgba(142, 104, 34, 0.14);
+  --royal-radius-card: 0.75rem;
+  --royal-radius-control: 0.5rem;
+}
+
+html.dark {
+  --royal-bg-primary: #0A0D0E;
+  --royal-bg-secondary: #0F1315;
+  --royal-bg-card: #121719;
+  --royal-bg-elevated: #171D20;
+  --royal-obsidian-teal: #013839;
+  --royal-peach: #f6a192;
+  --royal-purple: #7851A9;
+  --royal-gold: #D4AF37;
+  --royal-brass: #C89D54;
+  --royal-gold-hover: #E2C05B;
+  --royal-text-primary: #F5F0E6;
+  --royal-text-secondary: #DFD9CE;
+  --royal-text-muted: #B5AFA4;
+  --royal-border: rgba(245, 240, 230, 0.045);
+  --royal-border-strong: rgba(212, 175, 55, 0.16);
+  --royal-border-gold: rgba(212, 175, 55, 0.25);
+  --royal-glow-gold: 0 0 24px rgba(212, 175, 55, 0.2);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--royal-bg-primary);
+    color: var(--royal-text-primary);
+    overflow-x: clip;
+  }
+
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    background-color: #0A0D0E;
+    color: #F5F0E6;
+    color-scheme: dark;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+
+  .font-ocr {
+    font-family: "Noto Sans Devanagari", var(--font-sans);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth transitions on intentional theme switch */
+body, header, footer, main, section, article, aside, form {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+/* Edge-to-edge layout container */
+.royal-full-container {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .royal-full-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .royal-full-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Subtle dark obsidian, emerald-teal & royal marble veining backdrop */
+.dark .royal-marble-canvas {
+  background-color: #0A0D0E;
+  background-image:
+    radial-gradient(ellipse 75% 48% at 12% 6%, rgba(1, 56, 57, 0.34), transparent 64%),
+    radial-gradient(ellipse 68% 42% at 88% 14%, rgba(212, 175, 55, 0.06), transparent 62%),
+    radial-gradient(ellipse 52% 38% at 72% 48%, rgba(120, 81, 169, 0.05), transparent 65%),
+    radial-gradient(ellipse 46% 32% at 18% 72%, rgba(246, 161, 146, 0.025), transparent 60%),
+    linear-gradient(128deg, transparent 22%, rgba(245, 240, 230, 0.014) 23.2%, transparent 24.4%),
+    linear-gradient(154deg, transparent 48%, rgba(212, 175, 55, 0.024) 48.6%, transparent 49.4%),
+    linear-gradient(112deg, transparent 71%, rgba(245, 240, 230, 0.012) 71.5%, transparent 72.3%);
+}
+
+.royal-marble-surface {
+  background-color: #121719;
+  background-image:
+    radial-gradient(ellipse 85% 60% at 14% 12%, rgba(1, 56, 57, 0.48), transparent 66%),
+    radial-gradient(ellipse 80% 55% at 88% 12%, rgba(212, 175, 55, 0.085), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 80% 85%, rgba(120, 81, 169, 0.075), transparent 64%),
+    radial-gradient(ellipse 45% 35% at 30% 90%, rgba(246, 161, 146, 0.035), transparent 62%),
+    linear-gradient(132deg, transparent 28%, rgba(212, 175, 55, 0.032) 28.5%, transparent 29.3%),
+    linear-gradient(158deg, transparent 66%, rgba(245, 240, 230, 0.018) 66.5%, transparent 67.2%);
+}
+
+/* Seamless full-bleed alternating section bands (no divider lines needed) */
+.royal-band-charcoal {
+  background-color: #EFEAE0;
+}
+
+.dark .royal-band-charcoal {
+  background-color: #0F1315;
+}
+
+.royal-band-teal {
+  background-color: #ECE7DC;
+}
+
+.dark .royal-band-teal {
+  background-color: #0B1415;
+  background-image:
+    radial-gradient(ellipse 75% 80% at 85% 15%, rgba(1, 56, 57, 0.36), transparent 68%),
+    radial-gradient(ellipse 55% 60% at 15% 85%, rgba(120, 81, 169, 0.045), transparent 65%);
+}
+
+/* Royal gold CTA glow & outline discipline */
+.royal-cta-primary {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+.dark .royal-cta-primary {
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.42), 0 4px 18px rgba(212, 175, 55, 0.16);
+}
+
+.dark .royal-cta-primary:hover {
+  box-shadow: 0 0 0 1px rgba(226, 192, 91, 0.72), 0 6px 24px rgba(212, 175, 55, 0.26);
+}
+
+.dark .royal-cta-outline {
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.16);
+}
+
+.dark .royal-cta-outline:hover {
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.16);
+}
+
+/* Refined motion */
+@keyframes gc-swipe-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gc-slide-swipe {
+  0% {
+    opacity: 0.65;
+    transform: translateX(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.gc-logo-glow {
+  box-shadow: 0 1px 4px rgba(212, 175, 55, 0.22);
+}
+
+.gc-whatsapp-glow {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+.dark .gc-whatsapp-glow {
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 6px 18px rgba(0, 0, 0, 0.42);
+}
+
+.gc-swipe-up {
+  animation: gc-swipe-up 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gc-slide-swipe {
+  animation: gc-slide-swipe 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gc-swipe-glow {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.gc-swipe-glow:hover {
+  transform: translateY(-1px);
+}
+
+.gc-card-swipe {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.gc-card-swipe:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(20, 24, 26, 0.08);
+}
+
+.dark .gc-card-swipe:hover {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.46), 0 0 0 1px rgba(212, 175, 55, 0.24);
+}
+
+@keyframes gc-category-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gc-category-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gc-category-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+.gc-category-marquee:hover .gc-category-marquee-track,
+.gc-category-marquee:focus-within .gc-category-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes gc-featured-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gc-featured-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gc-featured-scroll 48s linear infinite;
+  will-change: transform;
+}
+
+.gc-featured-marquee:hover .gc-featured-marquee-track,
+.gc-featured-marquee:focus-within .gc-featured-marquee-track,
+.gc-featured-marquee[data-paused="true"] .gc-featured-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-swipe-up,
+  .gc-slide-swipe {
+    animation: none !important;
+  }
+  .gc-category-marquee,
+  .gc-featured-marquee {
+    overflow-x: auto !important;
+  }
+  .gc-category-marquee-track,
+  .gc-featured-marquee-track {
+    animation: none !important;
+  }
+  .gc-swipe-glow:hover,
+  .gc-card-swipe:hover {
+    transform: none !important;
+  }
+}
